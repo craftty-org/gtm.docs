@@ -29,6 +29,7 @@ directories:
 | `~/.cache/gtm/artist_covers/` | Artist portrait cache |
 | `~/.cache/gtm/lyrics/` | Offline lyrics cache |
 | `~/.cache/gtm/spotify/` | yt-dlp audio cache for the Spotify→YouTube fallback |
+| `~/.cache/gtm/charts_*.json`, `radio_*.json` | Cached chart and radio directory responses, used as fallback when a refresh fails |
 
 On a fresh install the daemon scans, in order, `~/.local/share/gtm/audio/`,
 `~/Music` (only if it already exists) and, under Termux, the shared-storage

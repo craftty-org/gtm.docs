@@ -16,7 +16,9 @@ de1.api.radio-browser.info   (EU fallback)
 nl1.api.radio-browser.info   (NL fallback)
 ```
 
-The mirrors are tried in order; the first reachable one wins.
+The mirrors are tried in order; the first reachable one wins. Directory
+responses are cached by the daemon and reused as a fallback if a refresh fails;
+the TUI keeps existing lists visible until fresh data arrives.
 
 In the TUI:
 

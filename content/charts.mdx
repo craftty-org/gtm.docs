@@ -8,8 +8,10 @@ order: 10
 
 **Top Charts** is a sidebar category that browses ranked music charts from free,
 unauthenticated providers. Browsing needs no account and adds nothing to your
-library. It is a catalogue with three levels, walked with `Enter` and
-`Backspace` (or `Esc`):
+library. Chart lists are cached by the daemon and reused as a fallback if a
+refresh fails; while a refresh is in progress, the TUI keeps the existing list
+visible until fresh data arrives. It is a catalogue with three levels, walked
+with `Enter` and `Backspace` (or `Esc`):
 
 1. **Source** — Apple or Deezer
 2. **Chart** — a country, genre, track or album chart
