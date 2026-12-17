@@ -232,13 +232,21 @@ change made in the TUI — see the caution above.
 
 ### Status endpoint
 
-`gtmd` serves a single `GET /status.json` (or `GET /`) — `HEAD` returns the
-headers alone, any other verb gets a 405, and any other path a 404. It exists so
-a script or widget can read what is playing without attaching to the IPC socket:
+`gtmd` serves a read-only JSON view of current playback so a script or widget
+can read what is playing without attaching to the IPC socket.
+
+- `GET /status.json` (or `GET /`) returns the status payload. `HEAD` returns headers only.
+- `GET /cover` (or `/cover.jpg`) returns the current track's cover image: the local cached cover when available, otherwise a redirect to the remote cover URL. Returns `404` when there is no cover.
+- Any other path returns `404`; any other method returns `405`.
 
 ```json
 {
   "playing": true,
+  "status": "playing",
+  "volume": 80,
+  "repeat": "off",
+  "shuffle": false,
+  "buffering": false,
   "track": {
     "title": "Teardrop",
     "artist": "Massive Attack",
@@ -246,22 +254,24 @@ a script or widget can read what is playing without attaching to the IPC socket:
     "duration": 330.0,
     "position": 42.5,
     "remaining": 287.5,
-    "cover_url": "/tmp/gtm-cover-abc.jpg"
+    "cover_url": "https://example.com/cover.jpg",
+    "cover": "/cover"
   }
 }
 ```
 
-`track` is `null` when nothing is loaded, `remaining` is `null` for a live stream
-with no end, and `cover_url` falls back to the cached cover's local path when the
-provider gave no URL. There is no queue, history or file path in the payload — it
-is the current track and nothing else. A bind failure is logged and playback
-carries on: the endpoint is an extra surface, never a dependency.
+`track` is `null` when nothing is loaded. `remaining` is `null` for a live
+stream with no end. `cover_url` is the original remote cover URL (HTTP/HTTPS)
+when present; local filesystem paths are not exposed. `cover` is a fetchable
+endpoint (`/cover`) when a cover exists. The payload contains current playback
+status only (no queue, history, or file paths). A bind failure is logged and
+playback carries on: the endpoint is an extra surface, never a dependency.
 
 :::caution
-The payload is the current track, which is your listening history. It defaults
-to loopback for that reason. `web_addr = "0.0.0.0:8991"` publishes it to your
-LAN, and a bare port — `"8992"` or the unquoted integer `8992` — is shorthand
-for loopback on that port. Set it to `""` to turn the endpoint off.
+The payload reveals what is currently playing. It defaults to loopback for that
+reason. `web_addr = "0.0.0.0:8991"` publishes it to your LAN, and a bare port —
+`"8992"` or the unquoted integer `8992` — is shorthand for loopback on that
+port. Set it to `""` to turn the endpoint off.
 :::
 
 ---

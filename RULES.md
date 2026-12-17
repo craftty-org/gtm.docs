@@ -51,6 +51,8 @@ Project rules for `gtm.docs` — the docs/devlog site for [gtm](https://github.c
 - `public/sitemap.xml` is regenerated on **every build** (`prebuild` → `scripts/generate-sitemap.mjs`). It is gitignored — do **not** commit it.
 - `public/og.png` is committed; `scripts/generate-og.mjs` only needs `sharp` when regenerating the image, so no build dependency.
 - `dist/` is generated, not committed — it lives inside the gitignored `dist/`.
+- `.vercel/` is local deploy/build output — never commit it (gitignored).
+- Never commit generated HTML pages. Source docs live only in `content/*.mdx` (Markdown/MDX); do not manually write or check in `.html` doc pages in `public/` or elsewhere.
 
 ## Deployment
 

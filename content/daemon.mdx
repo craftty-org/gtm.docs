@@ -125,13 +125,14 @@ Config dir (`~/.config/gtm/`):
 
 ## Status endpoint
 
-Alongside the Unix socket, `gtmd` serves a read-only JSON view of the current
-track over plain HTTP, so a script, home-screen widget or web page can read what
-is playing without attaching to the IPC socket. It is on by default on loopback
-and controlled by the `web_addr` key in `config.toml` — see
-[Daemon-read keys](/configuration/#daemon-read-keys) and
-[Status endpoint](/configuration/#status-endpoint) for the payload and the
-address forms.
+Alongside the Unix socket, `gtmd` serves a read-only JSON view of current
+playback over plain HTTP, so a script, home-screen widget or web page can read
+what is playing without attaching to the IPC socket. It exposes
+`GET /status.json` (playback/track status) and `GET /cover` (current cover
+image). It is on by default on loopback and controlled by the `web_addr` key in
+`config.toml` — see [Daemon-read keys](/configuration/#daemon-read-keys) and
+[Status endpoint](/configuration/#status-endpoint) for the payload and address
+forms.
 
 ---
 
